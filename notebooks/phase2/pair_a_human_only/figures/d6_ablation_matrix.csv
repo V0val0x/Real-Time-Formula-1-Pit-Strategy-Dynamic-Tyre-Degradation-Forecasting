@@ -1,0 +1,21 @@
+,Baseline,A1: no zero labels,A2: no flags,A3: no IsVerstappen
+Green-lap MAE (s),0.660,0.643,0.650,0.666
+"SC-lap prediction, mean (s)",0.11,5.02,0.21,0.11
+Flag importance (sum),0.093,0.000,0.000,0.106
+Top-5 features,"FuelRemainingKg 0.341
+EffectiveTyreLife 0.197
+TrackTemp 0.165
+TyreLife 0.139
+IsOutLap 0.079","EffectiveTyreLife 0.289
+TrackTemp 0.289
+FuelRemainingKg 0.248
+Compound_Code 0.145
+TyreLife 0.124","FuelRemainingKg 0.378
+EffectiveTyreLife 0.216
+TrackTemp 0.196
+Compound_Code 0.055
+TyreLife 0.034","FuelRemainingKg 0.361
+TrackTemp 0.200
+EffectiveTyreLife 0.198
+TyreLife 0.122
+IsOutLap 0.088"
