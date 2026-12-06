@@ -25,22 +25,54 @@ Conventions agreed for Phase II:
 """
 
 
-FEATURE_ORDER = None  # TODO(K1): fill from model.feature_names_in_ after inventory
+import pandas as pd
+
+DATA_PATH = "data/processed/f1_curated_telemetry.csv"
+DRY_COMPOUNDS = ["SOFT", "MEDIUM", "HARD"]
+
+# Provisional: copied from TyreDegradationModel.FEATURE_COLS (src/models/tyre_model.py).
+# Kirill confirms against feature_names_in_ in K1.
+FEATURE_ORDER = [
+    "Compound_Code",
+    "TyreLife",
+    "EffectiveTyreLife",
+    "TrackTemp",
+    "FuelRemainingKg",
+    "IsVerstappen",
+    "IsSafetyCar",
+    "IsVSC",
+    "IsOutLap",
+]
 
 
-def load_curated_telemetry():
-    """Load data/processed/f1_curated_telemetry.csv as a DataFrame.
-
-    TODO(D0): implement manually (pandas). Keep dtypes and column names
-    exactly as in the CSV; no silent reindexing.
-    """
-    raise NotImplementedError
+def load_curated_telemetry(path=DATA_PATH):
+    """Load the curated CSV unchanged. Run scripts from the repo root."""
+    return pd.read_csv(path)
 
 
 def green_lap_mask(df):
-    """Boolean mask of clean green-flag dry racing laps (convention #2).
+    """Clean green-flag dry racing laps (convention #2)."""
+    return (
+        (df["LapNumber"] > 1)
+        & ~df["IsYellow"]
+        & ~df["IsSafetyCar"]
+        & ~df["IsVSC"]
+        & ~df["IsOutLap"]
+        & ~df["IsInLap"]
+        & df["Compound"].isin(DRY_COMPOUNDS)
+    )
 
-    TODO(D0): implement manually. Used by K2/K3 group splits and D-scripts
-    green-lap error metrics. Document sample size next to every figure.
-    """
-    raise NotImplementedError
+
+def zero_label_mask(df):
+    """Rows whose DegradationDelta was NaN-filled to 0 in f1_data.py
+    (no clean baseline lap -> BaselineLapTime is NaN)."""
+    return df["BaselineLapTime"].isna()
+
+
+if __name__ == "__main__":
+    df = load_curated_telemetry()
+    print("rows:", len(df))
+    print("green laps:", green_lap_mask(df).sum())
+    print("zero-label rows:", zero_label_mask(df).sum())
+    print("zero-label rows with DegradationDelta == 0:",
+          (df.loc[zero_label_mask(df), "DegradationDelta"] == 0).sum())
