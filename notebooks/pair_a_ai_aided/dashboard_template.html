@@ -114,6 +114,7 @@ figcaption b { color: var(--ink); font-weight: 600; display: block; font-size: 1
 <!-- Driver -->
 <section id="tab-driver" role="tabpanel">
   <p class="question">Does the model treat the two Red Bull drivers differently in identical machinery?</p>
+  <div class="note"><b>Key finding:</b> Green-lap residuals sit near zero overall, but Pérez has a larger positive error tail concentrated in 2023 Monaco (while 2024 Bahrain affects both drivers). Flipping <code>IsVerstappen</code> shifts predictions slightly because the flag encodes “VER vs rest of field”, motivating Phase II H3.</div>
   <div class="controls">
     <label>Race <select id="d-race"></select></label>
     <label>Laps <select id="d-type">
@@ -134,6 +135,7 @@ figcaption b { color: var(--ink); font-weight: 600; display: block; font-size: 1
 <!-- Compounds -->
 <section id="tab-compound" role="tabpanel" hidden>
   <p class="question">How do the predicted degradation curves and cliffs differ between soft, medium and hard?</p>
+  <div class="note"><b>Key finding:</b> Stint curves are relatively flat across mid-stint laps and shift abruptly across narrow temperature bands; predicted cliff timings come from <code>detect_tyre_cliff()</code> crossing the 0.22 s/lap threshold rather than a smooth physical inflection, motivating Phase II H4.</div>
   <div class="controls">
     <label>Track temp <input type="range" id="c-temp" min="0" max="11" step="1" value="5"><output id="c-temp-out"></output></label>
     <label>Fuel at stint start <select id="c-fuel"></select></label>
@@ -151,6 +153,7 @@ figcaption b { color: var(--ink); font-weight: 600; display: block; font-size: 1
 <!-- Safety car -->
 <section id="tab-sc" role="tabpanel" hidden>
   <p class="question">How does the model respond to safety car and VSC periods, when the tyres wear less?</p>
+  <div class="note"><b>Key finding:</b> Safety Car and VSC laps are 13–43 s slower than green pace, yet their training label <code>DegradationDelta</code> is filled with 0.0. Switching <code>IsSafetyCar</code> or <code>IsVSC</code> on drops normal-lap predictions toward 0 s, motivating Phase II H1.</div>
   <div class="controls">
     <label>Race <select id="s-race"></select></label>
     <label>Driver <select id="s-drv"></select></label>
@@ -165,6 +168,7 @@ figcaption b { color: var(--ink); font-weight: 600; display: block; font-size: 1
 <!-- Pit + temp -->
 <section id="tab-pit" role="tabpanel" hidden>
   <p class="question">How do errors behave on in-laps and out-laps, and does track temperature matter?</p>
+  <div class="note"><b>Key finding:</b> Out-laps look accurate only because <code>IsOutLap</code> matches their zeroed training labels, whereas in-laps lack a flag and show the largest errors. Each race sits in a distinct <code>TrackTemp</code> band and the temperature sweep jumps at race boundaries, motivating Phase II H2.</div>
   <div class="controls">
     <label>Drivers <select id="p-scope"><option value="all">Whole field</option><option value="rb">Red Bull only</option></select></label>
     <label>Compound <select id="p-comp"><option>All</option><option>SOFT</option><option>MEDIUM</option><option>HARD</option></select></label>
